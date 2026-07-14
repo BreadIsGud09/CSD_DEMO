@@ -1,6 +1,3 @@
-from __future__ import annotations
-
-
 class AVLNode:
     def __init__(self, key: int) -> None:
         self.key = key

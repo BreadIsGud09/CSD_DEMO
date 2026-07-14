@@ -42,6 +42,9 @@ class BinarySearchTree:
             return self._search(node.left, key)
         return self._search(node.right, key)
 
+    def delete(self, key: int) -> None:
+        pass
+
     def preorder_traversal(
         self,
         node: BSTNode | None,
