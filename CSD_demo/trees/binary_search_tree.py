@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 
 class BSTNode:
     def __init__(self, key: int) -> None:
@@ -33,7 +31,7 @@ class BinarySearchTree:
                 self._insert(node.right, key)
 
     def search(self, key: int) -> bool:
-        return self._search(self.root, key)
+        return self._search(self.root, key) #Start with the root node
 
     def _search(self, node: BSTNode | None, key: int) -> bool:
         if node is None:
@@ -44,12 +42,40 @@ class BinarySearchTree:
             return self._search(node.left, key)
         return self._search(node.right, key)
 
+    def preorder_traversal(
+        self,
+        node: BSTNode | None,
+        result: list[int] | None = None,
+    ) -> list[int]:
+        #Pre order traversal (Root - Left - Right)
+        if result is None:
+            result = []
+        if node is not None:
+            result.append(node.key)
+            self.preorder_traversal(node.left, result) # Travel left subtree
+            self.preorder_traversal(node.right, result) # Travel right subtree
+        return result
+
+    def postorder_traversal(
+        self,
+        node: BSTNode | None,
+        result: list[int] | None = None,
+    ) -> list[int]:
+        #Post order traversal (Left - Right - Root)
+        if result is None:
+            result = []
+        if node is not None:
+            self.postorder_traversal(node.left, result) # Travel left subtree
+            self.postorder_traversal(node.right, result) # Travel right subtree
+            result.append(node.key) # Visit root
+        return result
+
     def inorder_traversal(
         self,
         node: BSTNode | None,
         result: list[int] | None = None,
     ) -> list[int]:
-        """Duyệt trung tự (Left - Root - Right)."""
+        #Inorder traversal (Left - Root - Right)
         if result is None:
             result = []
         if node is not None:

@@ -68,9 +68,10 @@ def demo_avl() -> None:
     root = None
     for key in [10, 20, 30, 40, 50]:  # dãy tăng dần -> ép cây phải tự xoay
         root = avl.insert(root, key)
-        
-    print("Chèn 10,20,30,40,50 (tăng dần) -> chiều cao gốc sau khi cân bằng:", avl.get_height(root))
-    print("Khóa tại gốc sau khi xoay:", root.key)
+    
+    if root is not None:
+        print("Chèn 10,20,30,40,50 (tăng dần) -> chiều cao gốc sau khi cân bằng:", avl.get_height(root))
+        print("Khóa tại gốc sau khi xoay:", root.key)
 
 
 def demo_hashmap() -> None:
