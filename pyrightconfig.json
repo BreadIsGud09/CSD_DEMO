@@ -1,0 +1,8 @@
+{
+  "include": ["CSD_demo"],
+  "extraPaths": ["CSD_demo"],
+  "typeCheckingMode": "strict",
+  "reportMissingTypeStubs": false,
+  "reportPrivateUsage": false,
+  "reportUnusedClass": false
+}

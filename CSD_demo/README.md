@@ -20,3 +20,13 @@ Gói mã nguồn này tổng hợp toàn bộ các thuật toán cốt lõi theo
 ## Cách sử dụng
 
 Mở Terminal / Command Prompt tại thư mục giải nén và chạy file demo:
+
+```bash
+python CSD_demo/demo_run.py
+```
+
+Kiểm tra toàn bộ type annotations bằng Pyright:
+
+```bash
+npx pyright --project pyrightconfig.json
+```

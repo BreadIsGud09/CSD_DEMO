@@ -1,22 +1,26 @@
+from __future__ import annotations
+
+
 class BSTNode:
-    def __init__(self, key):
+    def __init__(self, key: int) -> None:
         self.key = key
-        self.left = None
-        self.right = None
+        self.left: BSTNode | None = None
+        self.right: BSTNode | None = None
+
 
 class BinarySearchTree:
-    """Cây nhị phân tìm kiếm (Binary Search Tree)."""
-    
-    def __init__(self):
-        self.root = None
+    """Cây nhị phân tìm kiếm chứa khóa số nguyên."""
 
-    def insert(self, key):
+    def __init__(self) -> None:
+        self.root: BSTNode | None = None
+
+    def insert(self, key: int) -> None:
         if self.root is None:
             self.root = BSTNode(key)
         else:
             self._insert(self.root, key)
 
-    def _insert(self, node, key):
+    def _insert(self, node: BSTNode, key: int) -> None:
         if key < node.key:
             if node.left is None:
                 node.left = BSTNode(key)
@@ -28,24 +32,27 @@ class BinarySearchTree:
             else:
                 self._insert(node.right, key)
 
-    def search(self, key):
+    def search(self, key: int) -> bool:
         return self._search(self.root, key)
 
-    def _search(self, node, key):
+    def _search(self, node: BSTNode | None, key: int) -> bool:
         if node is None:
             return False
         if node.key == key:
             return True
-        elif key < node.key:
+        if key < node.key:
             return self._search(node.left, key)
-        else:
-            return self._search(node.right, key)
-            
-    def inorder_traversal(self, node, result=None):
-        """Duyệt Trung tự (Left - Root - Right)."""
+        return self._search(node.right, key)
+
+    def inorder_traversal(
+        self,
+        node: BSTNode | None,
+        result: list[int] | None = None,
+    ) -> list[int]:
+        """Duyệt trung tự (Left - Root - Right)."""
         if result is None:
             result = []
-        if node:
+        if node is not None:
             self.inorder_traversal(node.left, result)
             result.append(node.key)
             self.inorder_traversal(node.right, result)

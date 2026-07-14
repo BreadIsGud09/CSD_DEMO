@@ -14,46 +14,46 @@ from hash_tables.hash_map import HashMap
 from exceptions import Empty
 
 
-def demo_stack():
+def demo_stack() -> None:
     print("\n=== 1. ArrayStack (LIFO) ===")
-    s = ArrayStack()
+    s: ArrayStack[int] = ArrayStack()
     for x in [1, 2, 3]:
         s.push(x)
     print("Sau khi push 1, 2, 3 -> top:", s.top())
     print("Pop:", s.pop(), "| Còn lại:", len(s), "phần tử")
     try:
-        ArrayStack().pop()
+        ArrayStack[object]().pop()
     except Empty as e:
         print("Bắt lỗi Empty khi pop stack rỗng:", e)
 
 
-def demo_queue():
+def demo_queue() -> None:
     print("\n=== 2. ArrayQueue (FIFO, mảng vòng) ===")
-    q = ArrayQueue()
+    q: ArrayQueue[int] = ArrayQueue()
     for x in [10, 20, 30]:
         q.enqueue(x)
     print("Sau khi enqueue 10, 20, 30 -> first:", q.first())
     print("Dequeue:", q.dequeue(), "| Còn lại:", len(q), "phần tử")
 
 
-def demo_singly_linked_list():
+def demo_singly_linked_list() -> None:
     print("\n=== 3. SinglyLinkedList ===")
-    sll = SinglyLinkedList()
+    sll: SinglyLinkedList[int] = SinglyLinkedList()
     for x in [3, 2, 1]:
         sll.add_first(x)
     print("Kích thước sau khi add_first 3, 2, 1:", len(sll))
     print("remove_first ->", sll.remove_first())
 
 
-def demo_doubly_linked_base():
+def demo_doubly_linked_base() -> None:
     print("\n=== 4. _DoublyLinkedBase (lớp cơ sở, dùng sentinel) ===")
-    dll = _DoublyLinkedBase()
+    dll: _DoublyLinkedBase[str] = _DoublyLinkedBase()
     node = dll._insert_between("A", dll._header, dll._trailer)
     print("Kích thước sau khi chèn 1 phần tử:", len(dll))
     print("Xóa node vừa chèn ->", dll._delete_node(node))
 
 
-def demo_bst():
+def demo_bst() -> None:
     print("\n=== 5. BinarySearchTree ===")
     bst = BinarySearchTree()
     for key in [5, 3, 8, 1, 4]:
@@ -62,21 +62,20 @@ def demo_bst():
     print("Tìm kiếm key=4:", bst.search(4), "| key=99:", bst.search(99))
 
 
-def demo_avl():
+def demo_avl() -> None:
     print("\n=== 6. AVLTree (tự cân bằng) ===")
     avl = AVLTree()
     root = None
     for key in [10, 20, 30, 40, 50]:  # dãy tăng dần -> ép cây phải tự xoay
         root = avl.insert(root, key)
         
-    if root is not None:
-        print("Chèn 10,20,30,40,50 (tăng dần) -> chiều cao gốc sau khi cân bằng:", avl.get_height(root))
-        print("Khóa tại gốc sau khi xoay:", root.key)
+    print("Chèn 10,20,30,40,50 (tăng dần) -> chiều cao gốc sau khi cân bằng:", avl.get_height(root))
+    print("Khóa tại gốc sau khi xoay:", root.key)
 
 
-def demo_hashmap():
+def demo_hashmap() -> None:
     print("\n=== 7. HashMap (chaining) ===")
-    hm = HashMap()
+    hm: HashMap[str, str] = HashMap()
     hm["mssv"] = "20120001"
     hm["ten"] = "Nguyen Van A"
     print("hm['mssv'] =", hm["mssv"])
