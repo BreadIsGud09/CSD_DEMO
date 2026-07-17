@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from typing import Generic, TypeVar
 
 from exceptions import Empty
@@ -17,8 +15,6 @@ class _Node(Generic[T]):
 
 
 class SinglyLinkedList(Generic[T]):
-    """Danh sách liên kết đơn."""
-
     def __init__(self) -> None:
         self._head: _Node[T] | None = None
         self._size = 0

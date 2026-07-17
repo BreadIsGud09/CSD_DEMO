@@ -1,81 +1,70 @@
-from __future__ import annotations
-
-from typing import Generic, TypeVar, cast
-
-
-T = TypeVar("T")
-
-
-class _Node(Generic[T]):
-    __slots__ = "_element", "_prev", "_next"
-
-    def __init__(
-        self,
-        element: T | None,
-        prev: _Node[T] | None,
-        next_node: _Node[T] | None,
-    ) -> None:
-        self._element: T | None = element
-        self._prev: _Node[T] | None = prev
-        self._next: _Node[T] | None = next_node
+class _Node:
+    def __init__(self, element=None, prev=None, next_node=None):
+        self._element = element
+        self._prev = prev
+        self._next = next_node
 
 
-class _DoublyLinkedBase(Generic[T]):
-    """Lớp cơ sở cho danh sách liên kết đôi dùng sentinel."""
+class _DoublyLinkedBase:
+    def __init__(self):
+        # Create sentinel nodes
+        self._header = _Node()
+        self._trailer = _Node()
 
-    def __init__(self) -> None:
-        self._header: _Node[T] = _Node(None, None, None)
-        self._trailer: _Node[T] = _Node(None, self._header, None)
+        # Connect header and trailer
         self._header._next = self._trailer
+        self._trailer._prev = self._header
+
         self._size = 0
 
-    def __len__(self) -> int:
+    def __len__(self):
         return self._size
 
-    def is_empty(self) -> bool:
+    def is_empty(self):
         return self._size == 0
 
-    # Chèn vào giữa hai node biết trước - O(1)
-    def _insert_between(
-        self,
-        element: T,
-        predecessor: _Node[T],
-        successor: _Node[T],
-    ) -> _Node[T]:
-        if (
-            predecessor._next is not successor
-            or successor._prev is not predecessor
-        ):
-            raise ValueError("Hai node không liền kề trong danh sách")
+    # Insert a new node between two known nodes
+    # Time complexity: O(1)
+    def _insert_between(self, element, predecessor, successor):
+        newest = _Node(
+            element=element,
+            prev=predecessor,
+            next_node=successor
+        )
 
-        newest = _Node(element, predecessor, successor)
         predecessor._next = newest
         successor._prev = newest
+
         self._size += 1
         return newest
 
-    # Xóa một node biết trước - O(1)
-    def _delete_node(self, node: _Node[T]) -> T:
+    # Delete a known node
+    # Time complexity: O(1)
+    def _delete_node(self, node):
+        if not isinstance(node, _Node):
+            raise TypeError("node phải là một instance của _Node")
+
         if node is self._header or node is self._trailer:
             raise ValueError("Không thể xóa header hoặc trailer")
 
         predecessor = node._prev
         successor = node._next
-        if predecessor is None or successor is None:
-            raise ValueError("Node không được liên kết với danh sách")
-        if (
-            predecessor._next is not node
-            or successor._prev is not node
-        ):
-            raise ValueError("Liên kết của node không hợp lệ")
 
+        # A detached node cannot be deleted again
+        if predecessor is None or successor is None:
+            raise ValueError("Node không nằm trong linked list")
+
+        # Connect the surrounding nodes
         predecessor._next = successor
         successor._prev = predecessor
+
         self._size -= 1
 
-        # Node dữ liệu luôn chứa T; chỉ hai sentinel mới chứa None.
-        element = cast(T, node._element)
+        element = node._element
+
+        # Mark the removed node as detached
+        node._element = None
         node._prev = None
         node._next = None
-        node._element = None
+
         return element
